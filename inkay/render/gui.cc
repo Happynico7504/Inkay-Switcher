@@ -19,7 +19,7 @@ namespace Inkay {
         static std::unique_ptr<Tex::LatteFont> OSCAFESTDFont;
         static std::unique_ptr<Tex::LatteColor> ColorChangingBars;
         static std::unique_ptr<Tex::LatteColor> ButtonsHolder;
-        static std::unique_ptr<Tex::LatteTex> PortalBG;
+        static std::unique_ptr<Tex::LatteColor> BgFill;
 
         static bool AlreadyAppliedGUIChange = false;
 
@@ -34,13 +34,13 @@ namespace Inkay {
         void Init(void) {
             OSCAFESTDFont = std::make_unique<Tex::LatteFont>(FONT_CAFESTD, 24.0f);
             OSCAFESTDFont->SwitchRenderType(FONT_ALIGN_CENTER);
-            ColorChangingBars = std::make_unique<Tex::LatteColor>(Colors::Default);
-            ButtonsHolder = std::make_unique<Tex::LatteColor>(Colors::Holder);
-            PortalBG = std::make_unique<Tex::LatteTex>("fs:/vol/content/bakkuguraundo/bara.png");
+            ColorChangingBars = std::make_unique<Tex::LatteColor>(Colors::Accent);
+            ButtonsHolder = std::make_unique<Tex::LatteColor>(Colors::Panel);
+            BgFill = std::make_unique<Tex::LatteColor>(Colors::Background);
         }
 
         void Render(void) {
-            if (PortalBG) PortalBG->RenderBackgroundRepeatScaled(RENDERRATIO_ASPECT_1920x1080);
+            if (BgFill) BgFill->DrawSolidCenteredScaled(RENDERRATIO_ASPECT_1920x1080, 1920.0f, 1080.0f, 0.0f, 0.0f);
 
             if (ColorChangingBars) {
                 ColorChangingBars->DrawSolidCenteredScaled(RENDERRATIO_ASPECT_854x480, 1000.0f, 55.0f, 0.0f, -214.0f);
@@ -53,7 +53,7 @@ namespace Inkay {
 
                     if (!Inkay::Repos::SourcesLoaded || total == 0) {
                         if (OSCAFESTDFont) {
-                            OSCAFESTDFont->SetColor(Colors::Black);
+                            OSCAFESTDFont->SetColor(Colors::Text);
                             OSCAFESTDFont->RenderTextCenteredScaled(
                                 0.0f, 0.0f,
                                 RENDERRATIO_ASPECT_854x480, 500.0f, 90.0f,
@@ -69,13 +69,13 @@ namespace Inkay {
                         for (usize i = 0; i < visibleCount; i++) {
                             usize idx = gSourceScrollTop + i;
                             bool focused = (idx == gSourceCursor);
-                            ButtonsHolder->SetColor(focused ? 0xFFFFFFFFu : (u32)Colors::Holder);
+                            ButtonsHolder->SetColor(focused ? (u32)Colors::Accent : (u32)Colors::Panel);
                             ButtonsHolder->DrawSolidCenteredScaled(RENDERRATIO_ASPECT_854x480, 350.0f, 70.0f, 0.0f, kSourceRowOffsets[i]);
                         }
                     }
 
                     if (OSCAFESTDFont) {
-                        OSCAFESTDFont->SetColor(Colors::Black);
+                        OSCAFESTDFont->SetColor(Colors::Text);
                         OSCAFESTDFont->RenderTextCenteredScaled(
                             0.0f, -175.0f,
                             RENDERRATIO_ASPECT_854x480, 370.0f, 60.0f,
@@ -98,14 +98,14 @@ namespace Inkay {
                         // NOTE: coordinates derived from the row layout below (see IsTouchInsideSingle
                         // calls in Update()) rather than measured on hardware/Cemu - nudge if misaligned.
                         if (total > kVisibleSourceRows) {
-                            OSCAFESTDFont->SetColor(gSourceScrollTop > 0 ? Colors::Black : Colors::Holder);
+                            OSCAFESTDFont->SetColor(gSourceScrollTop > 0 ? Colors::Text : Colors::Panel);
                             OSCAFESTDFont->RenderTextCenteredScaled(
                                 250.0f, -50.0f,
                                 RENDERRATIO_ASPECT_854x480, 60.0f, 40.0f,
                                 "^"
                             );
 
-                            OSCAFESTDFont->SetColor((gSourceScrollTop + visibleCount < total) ? Colors::Black : Colors::Holder);
+                            OSCAFESTDFont->SetColor((gSourceScrollTop + visibleCount < total) ? Colors::Text : Colors::Panel);
                             OSCAFESTDFont->RenderTextCenteredScaled(
                                 250.0f, 50.0f,
                                 RENDERRATIO_ASPECT_854x480, 60.0f, 40.0f,
@@ -115,7 +115,7 @@ namespace Inkay {
                             char counter[64];
                             snprintf(counter, sizeof(counter), "%d / %d", (int)(gSourceCursor + 1), (int)total);
 
-                            OSCAFESTDFont->SetColor(Colors::Black);
+                            OSCAFESTDFont->SetColor(Colors::Text);
                             OSCAFESTDFont->RenderTextCenteredScaled(
                                 250.0f, 0.0f,
                                 RENDERRATIO_ASPECT_854x480, 80.0f, 30.0f,
@@ -123,7 +123,7 @@ namespace Inkay {
                             );
                         }
 
-                        OSCAFESTDFont->SetColor(Colors::Browser);
+                        OSCAFESTDFont->SetColor(Colors::Accent);
                         OSCAFESTDFont->RenderTextScaled(
                             RENDERRATIO_ASPECT_854x480, 150.0f, 70.0f,
                             "Help/More Info",
@@ -138,7 +138,7 @@ namespace Inkay {
                     if (OSCAFESTDFont && ButtonsHolder) {
                         ButtonsHolder->DrawSolidCenteredScaled(RENDERRATIO_ASPECT_854x480, 600.0f, 160.0f, 0.0f, 0.0f);
 
-                        OSCAFESTDFont->SetColor(Colors::Black);
+                        OSCAFESTDFont->SetColor(Colors::Text);
                         OSCAFESTDFont->RenderTextCenteredScaled(
                             0.0f, -60.0f,
                             RENDERRATIO_ASPECT_854x480, 560.0f, 70.0f,
@@ -174,7 +174,7 @@ namespace Inkay {
                                 0.0f, 0.0f
                             );
 
-                            OSCAFESTDFont->SetColor(Colors::Black);
+                            OSCAFESTDFont->SetColor(Colors::Text);
                             OSCAFESTDFont->RenderTextCenteredScaled(
                                 0.0f, -140.0f,
                                 RENDERRATIO_ASPECT_854x480, 450.0f, 70.0f,
@@ -216,7 +216,7 @@ namespace Inkay {
                                 counter
                             );
 
-                            OSCAFESTDFont->SetColor(Colors::Browser);
+                            OSCAFESTDFont->SetColor(Colors::Accent);
                             OSCAFESTDFont->RenderTextScaled(
                                 RENDERRATIO_ASPECT_854x480, 150.0f, 70.0f,
                                 "Help/More Info",
@@ -230,7 +230,7 @@ namespace Inkay {
 
                 case DOWNLOADSTATE_DOWNLOADING: {
                     if (OSCAFESTDFont) {
-                        OSCAFESTDFont->SetColor(Colors::Black);
+                        OSCAFESTDFont->SetColor(Colors::Text);
                         OSCAFESTDFont->RenderTextCenteredScaled(
                             0.0f, 0.0f,
                             RENDERRATIO_ASPECT_854x480, 350.0f, 75.0f,
@@ -243,7 +243,7 @@ namespace Inkay {
 
                 case DOWNLOADSTATE_ERROR: {
                     if (OSCAFESTDFont) {
-                        OSCAFESTDFont->SetColor(Colors::Black);
+                        OSCAFESTDFont->SetColor(Colors::Text);
                         OSCAFESTDFont->RenderTextCenteredScaled(
                             0.0f, 0.0f,
                             RENDERRATIO_ASPECT_854x480, 500.0f, 90.0f,
@@ -258,7 +258,7 @@ namespace Inkay {
 
                 case DOWNLOADSTATE_FINISHED: {
                     if (OSCAFESTDFont) {
-                        OSCAFESTDFont->SetColor(Colors::Black);
+                        OSCAFESTDFont->SetColor(Colors::Text);
                         OSCAFESTDFont->RenderTextCenteredScaled(
                             0.0f, 0.0f,
                             RENDERRATIO_ASPECT_854x480, 350.0f, 75.0f,
@@ -282,11 +282,10 @@ namespace Inkay {
             DRC::Update();
 
             if (!AlreadyAppliedGUIChange) {
-                u32 color = Colors::Default;
+                u32 color = Colors::Accent;
 
                 switch (Inkay::Versions::FileState) {
                     case Inkay::Versions::LocalFileState::ValidJuxt:
-                        if (PortalBG) PortalBG->ChangeTexture("fs:/vol/content/bakkuguraundo/pretendo.png");
                         color = Colors::Juxt;
                         break;
 
@@ -385,7 +384,7 @@ namespace Inkay {
             if (OSCAFESTDFont) OSCAFESTDFont.reset();
             if (ColorChangingBars) ColorChangingBars.reset();
             if (ButtonsHolder) ButtonsHolder.reset();
-            if (PortalBG) PortalBG.reset();
+            if (BgFill) BgFill.reset();
         }
     }
 }
