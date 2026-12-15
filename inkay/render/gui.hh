@@ -22,3 +22,4 @@ namespace Inkay {
         void Update(void);
         void Shutdown(void);
     }
+}
