@@ -41,11 +41,4 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
-          make_latest: false
-          files: revivetendo_installer.wuhb
-
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Latest
           files: revivetendo_installer.wuhb
