@@ -20,6 +20,7 @@ namespace Inkay {
         static std::unique_ptr<Tex::LatteColor> ColorChangingBars;
         static std::unique_ptr<Tex::LatteColor> ButtonsHolder;
         static std::unique_ptr<Tex::LatteColor> BgFill;
+        static std::unique_ptr<Tex::LatteTex> PortalBG;
 
         static bool AlreadyAppliedGUIChange = false;
 
@@ -37,10 +38,12 @@ namespace Inkay {
             ColorChangingBars = std::make_unique<Tex::LatteColor>(Colors::Accent);
             ButtonsHolder = std::make_unique<Tex::LatteColor>(Colors::Panel);
             BgFill = std::make_unique<Tex::LatteColor>(Colors::Background);
+            PortalBG = std::make_unique<Tex::LatteTex>("fs:/vol/content/background/background_1920x1080.png");
         }
 
         void Render(void) {
             if (BgFill) BgFill->DrawSolidCenteredScaled(RENDERRATIO_ASPECT_1920x1080, 1920.0f, 1080.0f, 0.0f, 0.0f);
+            if (PortalBG) PortalBG->RenderBackgroundRepeatScaled(RENDERRATIO_ASPECT_1920x1080);
 
             if (ColorChangingBars) {
                 ColorChangingBars->DrawSolidCenteredScaled(RENDERRATIO_ASPECT_854x480, 1000.0f, 55.0f, 0.0f, -214.0f);
@@ -385,6 +388,7 @@ namespace Inkay {
             if (ColorChangingBars) ColorChangingBars.reset();
             if (ButtonsHolder) ButtonsHolder.reset();
             if (BgFill) BgFill.reset();
+            if (PortalBG) PortalBG.reset();
         }
     }
 }

@@ -51,7 +51,7 @@ namespace Tex {
 
         for (int i = 0; i < num_allocs; i++) {
             if (tex_allocs[i]) {
-                free(tex_allocs[i]);
+                Heap::MEM2::Free(tex_allocs[i]);
                 tex_allocs[i] = nullptr;
             }
         }

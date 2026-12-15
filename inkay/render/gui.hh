@@ -9,7 +9,7 @@ namespace Inkay {
         enum Colors : u32 {
             Accent     = 0xFFAAFFFF, // main accent: bars, focused row, links
             Text       = 0xFFE3FFFF, // brighter variant: text on dark surfaces
-            Background = 0x2D0A2DFF, // darker variant: screen background
+            Background = 0x3B1B3BFF, // darker variant: screen background
             Panel      = 0x7A1F7AFF, // mid tone: unfocused rows, dialog panels
             Juxt = 0x8C50DCFF,
             NoInkay = 0x282828FF
