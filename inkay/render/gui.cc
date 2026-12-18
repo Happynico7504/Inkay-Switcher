@@ -371,7 +371,13 @@ namespace Inkay {
                     if (DRC::IsTouchInsideSingle(382.0f, 265.0f, 90.0f, 50.0f)) Inkay::Dirs::gSelectedEnv = (Inkay::Dirs::gSelectedEnv + 1) % envCount;
                     if (DRC::IsTouchInsideSingle(382.0f, 165.0f, 60.0f, 40.0f)) Inkay::Dirs::gSelectedEnv = (Inkay::Dirs::gSelectedEnv + envCount - 1) % envCount;
 
+                    if (DRC::ButtonTriggered(DRC::Input::Down) || DRC::ButtonTriggered(DRC::Input::Right))
+                        Inkay::Dirs::gSelectedEnv = (Inkay::Dirs::gSelectedEnv + 1) % envCount;
+                    if (DRC::ButtonTriggered(DRC::Input::Up) || DRC::ButtonTriggered(DRC::Input::Left))
+                        Inkay::Dirs::gSelectedEnv = (Inkay::Dirs::gSelectedEnv + envCount - 1) % envCount;
+
                     if (DRC::ButtonTriggered(DRC::Input::A)) TriggerDownload();
+                    if (DRC::ButtonTriggered(DRC::Input::B)) Inkay::Download::State.store(DOWNLOADSTATE_SELECT);
                 } else {
                     TriggerDownload();
                 }
